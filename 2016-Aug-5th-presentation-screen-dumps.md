@@ -121,7 +121,7 @@ To keep up on the latest news and updates, follow us on twitter: https://twitter
 Get your Oh My Zsh swag at:  http://shop.planetargon.com/
 
 / [fedora@chenk-f22-devstack02] [5:42]
-> sudo \gluster --version 
+> sudo gluster --version 
 glusterfs 3.7.11 built on Apr 18 2016 13:18:20
 Repository revision: git://git.gluster.com/glusterfs.git
 Copyright (c) 2006-2011 Gluster Inc. <http://www.gluster.com>
@@ -156,11 +156,6 @@ performance.readdir-ahead: on
 
 / [fedora@chenk-f22-devstack02] [5:57]
 > sudo umount /mnt/gibby   
-
-/ [fedora@chenk-f22-devstack02] [5:58]
-> sudo /usr/sbin/glusterfs --volfile-server=localhost --volfile-id=gibby --fuse-dump=/tmp/gibby.fuse /mnt/gibby                        
-/usr/sbin/glusterfs: unrecognized option '--fuse-dump=/tmp/gibby.fuse'
-Try `glusterfs --help' or `glusterfs --usage' for more information.
 
 / [fedora@chenk-f22-devstack02] [5:58]
 > glusterfs --help | grep fuse
@@ -217,34 +212,8 @@ hello
 > ls -lh /tmp/gibby.fuse 
 -rw-------. 1 root root 7.7K Aug  5 06:00 /tmp/gibby.fuse
 
-/ [fedora@chenk-f22-devstack02] [6:00]
-> git clone https://github.com/csabahenk/parsefuse
-fatal: could not create work tree dir 'parsefuse': Permission denied
-
 / [fedora@chenk-f22-devstack02] [6:02]
 > cd
-
-/home/fedora [fedora@chenk-f22-devstack02] [6:03]
-> git clone https://github.com/csabahenk/parsefuse
-fatal: destination path 'parsefuse' already exists and is not an empty directory.
-
-/home/fedora [fedora@chenk-f22-devstack02] [6:03]
-> cd parsefuse
-cd: not a directory: parsefuse
-
-/home/fedora [fedora@chenk-f22-devstack02] [6:03]
-> ls -lh
-total 8.7M
-drwxrwxr-x. 16 fedora fedora 4.0K Jul  2 09:50 devstack
-drwxrwxr-x.  2 fedora fedora 4.0K Dec  3  2015 heketi
--rw-rw-r--.  1 fedora fedora 5.1M Dec  3  2015 heketi-1.0.2-release-1.0.0.linux.amd64.tar.gz
--rw-------.  1 fedora fedora 128K Jul 26 08:45 heketi.db
-drwxrwxr-x.  2 fedora fedora 4.0K Jul  4 00:12 heketimisc
-drwxrwxr-x. 11 fedora fedora 4.0K Jul  2 01:12 oh-my-zsh
--rwxr-xr-x.  1 fedora fedora 3.5M Aug  4 07:29 parsefuse
-
-/home/fedora [fedora@chenk-f22-devstack02] [6:03]
-> rm parsefuse 
 
 /home/fedora [fedora@chenk-f22-devstack02] [6:03]
 > git clone https://github.com/csabahenk/parsefuse
@@ -257,24 +226,6 @@ Checking connectivity... done.
 
 /home/fedora [fedora@chenk-f22-devstack02] [6:03]
 > cd parsefuse 
-
-/home/fedora/parsefuse [git::master] [fedora@chenk-f22-devstack02] [6:03]
-> curl -O https://github.com/gluster/glusterfs/raw/v3.7.11/contrib/fuse-include/fuse_kernel.h
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100   160  100   160    0     0    370      0 --:--:-- --:--:-- --:--:--   371
-
-/home/fedora/parsefuse [git::master] [fedora@chenk-f22-devstack02] [6:04]
-> ./make.sh -p fuse_kernel.h 
-c.y:593:in `parse': 1:0: parse error on LT (LT) (C::ParseError)
-        from /home/fedora/parsefuse/parsefuse.rb:35:in `import_proto_data'
-        from /home/fedora/parsefuse/parsefuse.rb:70:in `import_proto'
-        from gauguin.rb:51:in `<main>'
-go/src/parsefuse/parsefuse.go:18:2: 
-go/src/parsefuse/protogen/protogen.go:1:1: expected 'package', found 'EOF'
-
-/home/fedora/parsefuse [git::master] [fedora@chenk-f22-devstack02] [6:04]
-> vim fuse_kernel.h 
 
 /home/fedora/parsefuse [git::master] [fedora@chenk-f22-devstack02] [6:05]
 > curl -LO https://github.com/gluster/glusterfs/raw/v3.7.11/contrib/fuse-include/fuse_kernel.h
