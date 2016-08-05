@@ -1,4 +1,4 @@
-Installing the requirements on Fedora 22:
+# Installing the requirements on Fedora 22
 
 ```
 /home/fedora [fedora@chenk-f22-devstack02] [6:00]
@@ -92,7 +92,7 @@ Done installing documentation for cast after 4 seconds
 > 
 ```
 
-The fuseparse session:
+# The fuseparse session
 
 ```
 [Oh My Zsh] Would you like to check for updates? [Y/n]: 
@@ -570,7 +570,7 @@ BATCH_FORGET {Len:112 Opcode:42 Unique:49 Nodeid:0 Uid:0 Gid:0 Pid:0 Padding:0} 
 > 
 ```
 
-The diff for the hotfix we applied to the code:
+# The diff for the hotfix we applied to the code
 
 ```diff
 diff --git a/go/src/parsefuse/parsefuse.go b/go/src/parsefuse/parsefuse.go
