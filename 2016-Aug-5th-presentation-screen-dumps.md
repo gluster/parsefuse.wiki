@@ -572,7 +572,7 @@ BATCH_FORGET {Len:112 Opcode:42 Unique:49 Nodeid:0 Uid:0 Gid:0 Pid:0 Padding:0} 
 
 The diff for the hotfix we applied to the code:
 
-```
+```diff
 diff --git a/go/src/parsefuse/parsefuse.go b/go/src/parsefuse/parsefuse.go
 index aab805b..6b1a13e 100644
 --- a/go/src/parsefuse/parsefuse.go
